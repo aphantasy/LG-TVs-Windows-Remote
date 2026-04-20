@@ -30,10 +30,8 @@ The first successful pairing captures the TV's MAC address automatically. After 
 
 - **App launcher** — discovers everything installed on the TV, plus a curated catalog of 40+ streaming services (Netflix, Prime, Disney+, Max, Hulu, Peacock, FuboTV, and many more). Pin up to 10 favorites to the top row.
 - **Now Playing** — polls the TV every 3.5s for the foreground app's media metadata; shows title, subtitle, thumbnail, elapsed/remaining time. Works for apps that report metadata (most music apps); falls back to "Nothing playing" for DRM-locked video.
-- **Real brand icons** — fetched from Google's favicon service and cached locally.
 - **Wake-on-LAN** — wakes the TV from standby, optionally auto-waking when you click an app while disconnected.
 - **Playback / volume / D-pad** — standard remote controls.
-- **Keyboard overlay** — send typed text to the TV's focused field.
 - **Input switcher** — HDMI/optical/tuner.
 - **Multi-TV support** — name and switch between multiple TVs on the same network.
 - **Secure credential storage** — client keys encrypted with Windows DPAPI; TLS cert pinning per TV.
@@ -77,14 +75,13 @@ lg_control/             # Python package (source of truth)
   wol.py                # Wake-on-LAN
   config.py             # DPAPI-encrypted per-TV config
   apps.py               # curated app catalog
-  icon_cache.py         # async favicon download + cache
-  now_playing.py        # media metadata poller
   icons.py              # pixel-art bear icon generator
+  logging_setup.py      # rotating log config
   ui/
     main_window.py      # main app
     widgets.py          # canvas-drawn round buttons, app cards, slider
     dialogs.py          # favorites manager, rename, all-apps browser
-    now_playing_card.py # now playing widget
+    drawer.py           # slide-out side panel
     theme.py            # colors + Win11 chrome
     toast.py            # slide-in notifications
 
@@ -99,7 +96,7 @@ build.py                # end-to-end build driver
 
 Per-user config lives at `~/.lg-control.json`. Client keys and the TOFU cert fingerprint for each TV are stored per-IP. Icons and logs cache to `%LOCALAPPDATA%\LGControl\`.
 
-No telemetry. The app talks only to your TV, Google's favicon service (for brand logos), and whatever URL the TV reports for media thumbnails.
+No telemetry. The app talks only to your TV and whatever URL the TV reports for media thumbnails.
 
 ## License
 
